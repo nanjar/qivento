@@ -16,7 +16,7 @@ Ship working vertical slices. The initial repository is a frontend prototype, no
 | 0.3.0 | API foundation | NestJS, PostgreSQL/Prisma, OpenAPI, health checks | CI, migration, API smoke tests pass |
 | 0.4.0 | Identity and organizations | Auth, organization, membership, RBAC, tenant boundaries | Cross-tenant negative tests pass |
 | 0.5.0 | Event and venue management | Events, sessions, venue, sections, templates | Organizer configures and previews event |
-| 0.6.0 | 3D venue explorer alpha | Three.js/R3F template viewer, selectable zones, 2D fallback | 3D selection maps to backend section IDs |
+| 0.6.0 | 3D venue explorer alpha | Three.js/R3F template viewer, selectable zones, 2D fallback | 3D selection maps to backend section IDs |\n| 0.6.1 | Venue Builder prototype | Organizer studio UI, parametric venue templates, editable zones, live 3D preview | Browser prototype reviewed; no persistence claim |
 | 0.7.0 | Inventory and reservation | GA quotas, assigned seats, holds, expiry, concurrency controls | Oversell/double-reservation tests pass |
 | 0.8.0 | Order and payment sandbox | Orders, provider adapter, verified idempotent webhooks | Sandbox purchase reconciles end-to-end |
 | 0.9.0 | Tickets and gate operations | Signed QR, ticket page, scanner, check-in | Duplicate issue/scan tests pass |
