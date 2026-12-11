@@ -62,7 +62,7 @@ function SectionArc({ section, active, onSelect }: { section: Section; active: b
     shape.closePath();
     return new THREE.ShapeGeometry(shape, 2);
   }, [section.angle]);
-  return <mesh geometry={geometry} position={[0, 17.4, 0]} onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(); }}>
+  return <mesh geometry={geometry} position={[0, 17.4, 0]} rotation={[-Math.PI / 2, 0, 0]} onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(); }}>
     <meshStandardMaterial color={section.color} emissive={section.color} emissiveIntensity={active ? 0.55 : 0.12} transparent opacity={active ? 0.72 : 0.18} side={THREE.DoubleSide} depthWrite={false} />
   </mesh>;
 }
@@ -119,7 +119,7 @@ function StadiumModel({ selected, onSelect }: { selected: string; onSelect: (id:
     {Array.from({ length: 10 }, (_, i) => <mesh key={i} position={[-47.25 + i * 10.5, 2.22, 0]}><boxGeometry args={[5.25, 0.012, 67.6]} /><meshBasicMaterial color={i % 2 ? "#21805a" : "#1b7652"} /></mesh>)}
     <group position={[0, 2.23, 0]}>
       <mesh><boxGeometry args={[104, 0.015, 0.16]} /><meshBasicMaterial color="#e7f4df" /></mesh>
-      <mesh><ringGeometry args={[9.05, 9.2, 96]} rotation={[-Math.PI / 2, 0, 0]} /><meshBasicMaterial color="#e7f4df" side={THREE.DoubleSide} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[9.05, 9.2, 96]} /><meshBasicMaterial color="#e7f4df" side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0, 0]}><circleGeometry args={[0.22, 24]} /><meshBasicMaterial color="#e7f4df" /></mesh>
       {[-52, 52].map((x) => <group key={x} position={[x, 0, 0]}><mesh><boxGeometry args={[0.16, 0.015, 68]} /><meshBasicMaterial color="#e7f4df" /></mesh><mesh position={[-(x / 52) * 8, 0, 0]}><boxGeometry args={[16, 0.015, 0.16]} /><meshBasicMaterial color="#e7f4df" /></mesh><mesh position={[-(x / 52) * 42.5, 0, 0]}><boxGeometry args={[0.16, 0.015, 22]} /><meshBasicMaterial color="#e7f4df" /></mesh></group>)}
     </group>
@@ -127,8 +127,8 @@ function StadiumModel({ selected, onSelect }: { selected: string; onSelect: (id:
     {sections.map((s) => <SectionArc key={s.id} section={s} active={selected === s.id} onSelect={() => onSelect(s.id)} />)}
     {sections.map((s) => <group key={s.id + "-tag"} position={[Math.cos(s.angle) * 68, 24, Math.sin(s.angle) * 51]}><mesh><boxGeometry args={[5.4, 2.3, 0.5]} /><meshStandardMaterial color={s.color} emissive={s.color} emissiveIntensity={0.6} /></mesh></group>)}
     <mesh position={[0, 36, 0]}><torusGeometry args={[1, 0.25, 8, 64]} /><meshBasicMaterial color="#a4a4bd" /></mesh>
-    <mesh position={[0, 41, 0]}><torusGeometry args={[79, 1.2, 8, 180]} scale={[1, 1, 0.76]} /><meshStandardMaterial color="#a5a7bd" metalness={0.7} roughness={0.35} /></mesh>
-    <mesh position={[0, 38, 0]}><torusGeometry args={[71, 0.45, 8, 180]} scale={[1, 1, 0.78]} /><meshStandardMaterial color="#69728e" metalness={0.65} /></mesh>
+    <mesh position={[0, 41, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1, 0.76]}><torusGeometry args={[79, 1.2, 8, 180]} /><meshStandardMaterial color="#a5a7bd" metalness={0.7} roughness={0.35} /></mesh>
+    <mesh position={[0, 38, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1, 0.78]}><torusGeometry args={[71, 0.45, 8, 180]} scale={[1, 1, 0.78]} /><meshStandardMaterial color="#69728e" metalness={0.65} /></mesh>
     {Array.from({ length: 32 }, (_, i) => {
       const a = i / 32 * Math.PI * 2;
       return <mesh key={i} position={[Math.cos(a) * 75, 38, Math.sin(a) * 57]} rotation={[0, -a, 0]}><boxGeometry args={[0.45, 9, 0.45]} /><meshStandardMaterial color="#7c829e" metalness={0.7} /></mesh>;
