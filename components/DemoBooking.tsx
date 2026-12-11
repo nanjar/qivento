@@ -2,7 +2,7 @@
 
 import { Canvas, ThreeEvent } from "@react-three/fiber";
 import { Environment, OrbitControls } from "@react-three/drei";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { ArrowRight, Check, Compass, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
