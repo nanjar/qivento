@@ -1,20 +1,13 @@
 # Changelog
 
-Notable changes to Qivento.
-
 ## [Unreleased]
-### Added
-- Product requirements baseline (PRD 1.0.0).
-- Technical requirements and target architecture baseline (TRD 1.0.0).
-- Development roadmap from prototype 0.1.0 through production MVP 1.0.0 and later releases.
-- Product/API/document versioning policy.
-- Architecture decisions for modular monolith, PostgreSQL consistency, tenant isolation, 3D venue strategy, and payment abstraction.
-- Repository security guidance.
+- Backend/API and persistent event data are planned.
 
 ## [0.1.0] - 2026-12-11
-### Added
-- Initial futuristic Qivento homepage prototype.
-- Responsive event discovery UI, demo filtering/search, geometric brand mark, and CSS arena visuals.
+- Added Qivento futuristic Next.js homepage prototype.
+- Added responsive event discovery, search, and category filters.
+- Added 3D-inspired arena illustration and organizer dashboard preview.
+- Added PRD, TRD, roadmap, versioning policy, and architecture decisions.
 
 ### Known limitations
-- No production backend, persistent database, authentication, organizer tenancy, payment, reservation engine, real 3D seat selection, QR issuance, or gate scanner.
+- No production backend, database, authentication, payment, reservation engine, real 3D seat selection, QR issuance, or gate scanner.

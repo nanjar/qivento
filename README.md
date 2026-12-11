@@ -2,15 +2,22 @@
 
 **Your World. Your Event. Your Experience.**
 
-Qivento is a futuristic, multi-organizer event ticketing platform concept focused on event discovery, immersive 3D venue exploration, secure ticket commerce, and event-day operations.
+Qivento is a futuristic event discovery and ticketing platform concept. This repository currently contains a runnable Next.js homepage prototype and the product/technical documentation for the planned multi-organizer platform.
 
-## Current delivery status
+## Current release status
 
-The initial repository delivery is a **Next.js frontend prototype**. It includes a responsive landing page, brand wordmark, demo event discovery/search/filter interactions, and a CSS-based immersive arena visual. It does **not** yet include production authentication, organizer tenancy, a backend API, persistent inventory, payment processing, real 3D seat selection, QR ticket issuance, or gate validation.
+- **Repository version:** 0.1.0 (prototype)
+- **Target production MVP:** 1.0.0
+- **Status:** Frontend prototype; not production ticketing yet.
 
-## Quick start
+The homepage includes responsive event discovery, client-side category filtering/search, a 3D-inspired CSS arena illustration, organizer dashboard mockup, and a demo newsletter interaction. It does not yet process payments, reserve inventory, authenticate organizers, issue QR tickets, or perform real 3D seat selection.
 
-Requirements: Node.js 20.9+ (Node 22 LTS recommended) and npm 10+.
+## Requirements
+
+- Node.js 20.9+ (Node.js 22 LTS recommended)
+- npm 10+
+
+## Run locally
 
 ```bash
 npm install
@@ -19,48 +26,37 @@ npm run dev
 
 Open http://localhost:3000.
 
-Production build:
+## Quality checks
 
 ```bash
+npm run lint
+npm run typecheck
 npm run build
 npm start
 ```
 
-## Product & engineering documentation
+## Documentation
 
-- [Product Requirements Document](docs/PRD.md)
-- [Technical Requirements Document](docs/TRD.md)
-- [Development roadmap and versioning](docs/ROADMAP.md)
-- [Architecture decisions](docs/architecture/decisions/README.md)
-- [Release and versioning policy](docs/VERSIONING.md)
+- [PRD](docs/PRD.md)
+- [TRD](docs/TRD.md)
+- [Development roadmap](docs/ROADMAP.md)
+- [Versioning policy](docs/VERSIONING.md)
+- [Architecture Decision Records](docs/architecture/decisions/)
 - [Changelog](CHANGELOG.md)
 
-## Planned stack
+## Environment variables
 
-- Web applications: Next.js, React, TypeScript
-- API: NestJS modular monolith
-- Data: PostgreSQL + Prisma
-- Cache/coordination: Redis (not the source of truth for ticket inventory)
-- Async processing: RabbitMQ
-- 3D: Three.js / React Three Fiber
-- Object storage: S3-compatible storage
-- Payments: provider adapter for Indonesian payment gateways
-
-These are planned architecture choices, not assertions that these services are already implemented.
-
-## Security
-
-Never commit personal access tokens, API keys, payment secrets, private keys, or `.env` files. Use environment variables and GitHub Actions secrets. Rotate any credential that has been exposed in chat, logs, or source control.
+Copy `.env.example` to `.env.local`. Never commit tokens, passwords, payment secrets, or private keys. GitHub Actions/deployment secrets should be used for CI/CD credentials.
 
 ## Brand direction
 
 - Positioning: immersive event discovery and ticketing platform
-- Tagline: **Your World. Your Event. Your Experience.**
-- Supporting line: **Make room for wonder.**
-- Background: `#070810`
+- Primary background: `#070810`
 - Surface: `#0D0F1B`
 - Electric violet: `#9B7BFF`
 - Signal cyan: `#62E6EF`
-- Typography: Space Grotesk (display), DM Sans (body), DM Mono (utility labels)
+- Typography: Space Grotesk, DM Sans, DM Mono
 
-Event imagery currently uses remote Unsplash assets; replace with licensed, optimized production assets before public launch.
+## Roadmap
+
+The current source is 0.1.0. See [ROADMAP.md](docs/ROADMAP.md) for milestones through 2.0.0. Production launch requires backend, database, payment, inventory consistency, security, and operational acceptance criteria to be implemented and tested.
