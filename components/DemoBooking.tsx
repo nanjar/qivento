@@ -1,11 +1,11 @@
 "use client";
 
 import { Canvas, ThreeEvent } from "@react-three/fiber";
-import { Environment, OrbitControls, PerspectiveCamera } from "@react-three/drei";
-import { Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { Environment, OrbitControls } from "@react-three/drei";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { ArrowRight, Check, Compass, Maximize2, RotateCcw, Ticket, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowRight, Check, Compass, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 
 type Section = { id: string; name: string; price: number; color: string; angle: number };
 const sections: Section[] = [
@@ -67,7 +67,7 @@ function SectionArc({ section, active, onSelect }: { section: Section; active: b
   </mesh>;
 }
 
-function Seating({ selected }: { selected: string }) {
+function Seating() {
   const ref = useRef<THREE.InstancedMesh>(null);
   const { matrices, colors } = useMemo(() => {
     const dummy = new THREE.Object3D();
@@ -113,7 +113,7 @@ function StadiumModel({ selected, onSelect }: { selected: string; onSelect: (id:
     <mesh position={[0, 0, 0]}><cylinderGeometry args={[90, 95, 3, 160, 1, true]} /><meshStandardMaterial color="#20243a" metalness={0.35} roughness={0.65} side={THREE.DoubleSide} /></mesh>
     <mesh geometry={bowlA} castShadow receiveShadow><meshStandardMaterial color="#35334d" roughness={0.86} side={THREE.DoubleSide} /></mesh>
     <mesh geometry={bowlB} castShadow receiveShadow><meshStandardMaterial color="#252b43" roughness={0.82} side={THREE.DoubleSide} /></mesh>
-    <Seating selected={selected} />
+    <Seating />
     <mesh position={[0, 1.5, 0]}><boxGeometry args={[108, 1.2, 74]} /><meshStandardMaterial color="#171d2a" /></mesh>
     <mesh position={[0, 2.15, 0]}><boxGeometry args={[105, 0.12, 68]} /><meshStandardMaterial color="#176b4b" roughness={0.96} /></mesh>
     {Array.from({ length: 10 }, (_, i) => <mesh key={i} position={[-47.25 + i * 10.5, 2.22, 0]}><boxGeometry args={[5.25, 0.012, 67.6]} /><meshBasicMaterial color={i % 2 ? "#21805a" : "#1b7652"} /></mesh>)}
