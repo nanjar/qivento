@@ -133,7 +133,7 @@ export default function VenueBuilder() {
       <div className="vb-profile"><div className="vb-avatar">NB</div><div><strong>Organizer Admin</strong><small>Workspace owner</small></div><ChevronDown size={14}/></div>
     </aside>
     <section className="vb-main">
-      <header className="vb-topbar"><div className="vb-breadcrumb">Workspace <span>/</span> Venues <span>/</span> <b>Venue Builder</b></div><div className="vb-top-actions"><span className="vb-save-state"><i/> {saved ? "Saved locally" : "Unsaved changes"}</span><button className="vb-btn ghost" onClick={() => setSaved(false)}><Eye size={15}/> Preview</button><button className="vb-btn primary" onClick={() => setSaved(true)}><Save size={15}/> Save draft</button></div></header>
+      <header className="vb-topbar"><div className="vb-breadcrumb">Workspace <span>/</span> Venues <span>/</span> <b>Venue Builder</b></div><div className="vb-top-actions"><span className="vb-save-state"><i/> {saved ? "Draft marked (demo)" : "Changes not saved"}</span><span className="vb-btn ghost"><Eye size={15}/> Live preview</span><button className="vb-btn primary" onClick={() => setSaved(true)}><Save size={15}/> Mark draft (demo)</button></div></header>
       <div className="vb-content">
         <div className="vb-heading"><div><div className="vb-kicker"><Sparkles size={13}/> VENUE STUDIO / BETA</div><h1>Build your <em>venue.</em></h1><p>Shape the space. Configure every zone. Let Qivento bring it to life in 3D.</p></div><button className="vb-btn ghost" onClick={() => setShowTemplates(!showTemplates)}><Shapes size={15}/> Change template <ChevronDown size={14}/></button></div>
         {showTemplates && <div className="vb-template-pop">{templates.map(t => <button key={t.id} onClick={() => changeTemplate(t.id)} className={config.kind === t.id ? "chosen" : ""}><span>{t.icon}</span><b>{t.label}</b><small>{t.detail}</small></button>)}</div>}
@@ -177,7 +177,7 @@ export default function VenueBuilder() {
             <div className="vb-inspector-bottom"><div><MapPin size={14}/> Draft workspace</div><span>Autosave not connected</span></div>
           </aside>
         </div>
-        <div className="vb-bottom-note"><Sparkles size={14}/> <span><b>Parametric builder</b> — your layout is generated from editable venue data. Commercial seat inventory will be linked after the API and database layer is implemented.</span><button onClick={() => setSaved(true)}>Save current draft <ArrowRight size={14}/></button></div>
+        <div className="vb-bottom-note"><Sparkles size={14}/> <span><b>Parametric builder</b> — your layout is generated from editable venue data. Commercial seat inventory will be linked after the API and database layer is implemented.</span><button onClick={() => setSaved(true)}>Mark draft (demo) <ArrowRight size={14}/></button></div>
       </div>
     </section>
   </main>;
