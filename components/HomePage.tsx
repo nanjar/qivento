@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Menu, Search, Sparkles, Ticket, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Search, Sparkles, Ticket, X } from "lucide-react";
 import { EventCard, type EventItem } from "./EventCard";
 import { Logo } from "./Logo";
 

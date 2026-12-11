@@ -39,6 +39,7 @@ npm start
 
 - [PRD](docs/PRD.md)
 - [TRD](docs/TRD.md)
+- [Database schema](docs/DATABASE_SCHEMA.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Versioning policy](docs/VERSIONING.md)
 - [Architecture Decision Records](docs/architecture/decisions/)
