@@ -99,7 +99,7 @@ export default function HomePage() {
       <section className="experience-section" id="experience">
         <div className="experience-inner section-wrap">
           <div className="experience-art"><div className="cube-orbit" /><div className="cube"><span>Q</span></div><small>SPACE / EXPERIENCE / CONNECTION</small></div>
-          <div className="experience-copy"><div className="eyebrow"><span /> MORE THAN A TICKET</div><h2>See the venue.<br /><span className="gradient-text">Feel the moment.</span></h2><p>Explore the atmosphere before you arrive. Qivento brings event discovery and immersive venue experiences together.</p><ul><li><Check size={15} /> Discover events that move you</li><li><Check size={15} /> Explore venue concepts in 3D-inspired views</li><li><Check size={15} /> Keep your experiences in one place</li></ul><small className="prototype-note">3D venue exploration is a planned product capability; this homepage visual is illustrative.</small></div>
+          <div className="experience-copy"><div className="eyebrow"><span /> MORE THAN A TICKET</div><h2>See the venue.<br /><span className="gradient-text">Feel the moment.</span></h2><p>Explore the atmosphere before you arrive. Qivento brings event discovery and immersive venue experiences together.</p><ul><li><Check size={15} /> Discover events that move you</li><li><Check size={15} /> Explore venue concepts in 3D-inspired views</li><li><Check size={15} /> Keep your experiences in one place</li></ul><small className="prototype-note">The arena preview is an interactive concept model. Live venue geometry, seat inventory and checkout will connect to organizer data in a later release.</small></div>
         </div>
       </section>
 
