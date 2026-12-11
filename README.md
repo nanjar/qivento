@@ -10,7 +10,7 @@ Qivento is a futuristic event discovery and ticketing platform concept. This rep
 - **Target production MVP:** 1.0.0
 - **Status:** Frontend prototype; not production ticketing yet.
 
-The homepage includes responsive event discovery, client-side category filtering/search, a 3D-inspired CSS arena illustration, organizer dashboard mockup, and a demo newsletter interaction. It does not yet process payments, reserve inventory, authenticate organizers, issue QR tickets, or perform real 3D seat selection.
+The public homepage includes event discovery and a 3D venue exploration prototype. The organizer Venue Builder prototype is available at `/venue-builder` and supports parametric templates, editable zones, and a live 3D preview. Venue Builder state is currently browser-local and is not connected to a backend. It does not yet process payments, reserve inventory, authenticate organizers, issue QR tickets, or perform real 3D seat selection.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ npm start
 
 ## Documentation
 
-- [PRD](docs/PRD.md)
+- [Venue Builder specification](docs/VENUE_BUILDER.md)\n- [PRD](docs/PRD.md)
 - [TRD](docs/TRD.md)
 - [Database schema](docs/DATABASE_SCHEMA.md)
 - [Development roadmap](docs/ROADMAP.md)
