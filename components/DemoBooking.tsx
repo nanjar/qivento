@@ -2,7 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Environment, ContactShadows } from "@react-three/drei";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Ticket, ZoomIn, ZoomOut } from "lucide-react";
 
@@ -42,6 +42,33 @@ function SectionWedge({ section, active, onSelect }: { section: typeof sections[
   </mesh>;
 }
 
+
+function InstancedSeats() {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const dummy = new THREE.Object3D();
+    let index = 0;
+    for (let row = 0; row < 8; row++) {
+      for (let seat = 0; seat < 144; seat++) {
+        const angle = (seat / 144) * Math.PI * 2;
+        const radiusX = 3.35 + row * 0.19;
+        const radiusZ = 2.05 + row * 0.12;
+        dummy.position.set(Math.cos(angle) * radiusX, 0.27 + row * 0.12, Math.sin(angle) * radiusZ);
+        dummy.rotation.set(0, -angle + Math.PI / 2, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        ref.current.setMatrixAt(index++, dummy.matrix);
+      }
+    }
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, []);
+  return <instancedMesh ref={ref} args={[undefined, undefined, 1152]} castShadow receiveShadow>
+    <boxGeometry args={[0.085, 0.07, 0.09]} />
+    <meshStandardMaterial color="#77718f" roughness={0.75} />
+  </instancedMesh>;
+}
+
 function StadiumModel({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
   const seatRows = useMemo(() => Array.from({ length: 8 }, (_, row) => row), []);
   return <group>
@@ -51,6 +78,7 @@ function StadiumModel({ selected, onSelect }: { selected: string; onSelect: (id:
     {[-1.1, 1.1].map((z) => <mesh key={z} position={[0, 0.105, z]}><boxGeometry args={[5.25, 0.012, 0.012]} /><meshBasicMaterial color="#e7f4dc" /></mesh>)}
     {[-2.55, 2.55].map((x) => <mesh key={x} position={[x, 0.105, 0]}><boxGeometry args={[0.012, 0.012, 2.8]} /><meshBasicMaterial color="#e7f4dc" /></mesh>)}
     {[-2.7, 2.7].map((x) => <mesh key={x} position={[x, 0.2, 0]}><boxGeometry args={[0.12, 0.35, 0.9]} /><meshStandardMaterial color="#d9e5dc" /></mesh>)}
+    <InstancedSeats />
     {seatRows.map((row) => <group key={row} position={[0, 0.16 + row * 0.12, 0]}><mesh scale={[1 + row * 0.12, 1, 1 + row * 0.09]}><torusGeometry args={[3.1 + row * 0.18, 0.085, 5, 100]} /><meshStandardMaterial color={row % 2 ? "#33334f" : "#444263"} roughness={0.8} /></mesh></group>)}
     {sections.map((section) => <SectionWedge key={section.id} section={section} active={selected === section.id} onSelect={() => onSelect(section.id)} />)}
     {sections.map((section) => <group key={section.id + "label"} position={[Math.cos(section.angle) * 3.7, 0.19, Math.sin(section.angle) * 2.35]}><mesh><boxGeometry args={[0.38, 0.08, 0.28]} /><meshStandardMaterial color={selected === section.id ? "#ffffff" : section.color} emissive={section.color} emissiveIntensity={0.3} /></mesh></group>)}
