@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft, ArrowRight, Box, Building2, Check, ChevronDown, CircleHelp,
+  ArrowRight, Box, Building2, ChevronDown, CircleHelp,
   Copy, DoorOpen, Eye, Grid2X2, Layers3, Lightbulb, MapPin, Minus, Plus,
   Save, Settings2, Shapes, Sofa, Sparkles, Ticket, Trash2, Upload, Users,
 } from "lucide-react";
@@ -121,9 +122,9 @@ export default function VenueBuilder() {
   };
   return <main className="vb-shell">
     <aside className="vb-sidebar">
-      <a className="vb-brand" href="/"><span className="vb-mark">Q</span><span>QIVENTO<small>ORGANIZER STUDIO</small></span></a>
+      <Link className="vb-brand" href="/"><span className="vb-mark">Q</span><span>QIVENTO<small>ORGANIZER STUDIO</small></span></Link>
       <div className="vb-side-label">WORKSPACE</div>
-      <a className="vb-side-link" href="/"><Grid2X2 size={16}/> Overview</a>
+      <Link className="vb-side-link" href="/"><Grid2X2 size={16}/> Overview</Link>
       <a className="vb-side-link"><Ticket size={16}/> Events</a>
       <a className="vb-side-link active"><Building2 size={16}/> Venues <span>01</span></a>
       <a className="vb-side-link"><Users size={16}/> Team</a>
