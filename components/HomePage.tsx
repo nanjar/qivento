@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Search, Sparkles, Ticket, X } from "lucide-react";
 import { EventCard, type EventItem } from "./EventCard";
 import { Logo } from "./Logo";
+import { DemoBooking } from "./DemoBooking";
 
 const events: EventItem[] = [
   { id: 1, title: "NEON NIGHTS: The Experience", category: "Music", date: "18 JAN 2027", location: "Jakarta International Stadium", price: "Rp450K", tag: "TRENDING", image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=85" },
@@ -60,11 +61,12 @@ export default function HomePage() {
           <Logo />
           <nav className={mobileOpen ? "nav nav-open" : "nav"}>
             <a href="#events" onClick={() => setMobileOpen(false)}>Discover</a>
+            <a href="#live-demo" onClick={() => setMobileOpen(false)}>Live demo</a>
             <a href="#experience" onClick={() => setMobileOpen(false)}>The experience</a>
             <a href="#organizers" onClick={() => setMobileOpen(false)}>For organizers</a>
             <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
           </nav>
-          <div className="header-actions"><a href="#events">Log in</a><a className="button button-small" href="#events">Find your event <ArrowUpRight size={15} /></a></div>
+          <div className="header-actions"><a href="#events">Log in</a><a className="button button-small" href="#live-demo">Try live demo <ArrowUpRight size={15} /></a></div>
           <button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
@@ -81,6 +83,8 @@ export default function HomePage() {
       </section>
 
       <div className="ticker"><div>LIVE MUSIC <i>✳</i> CULTURE <i>✳</i> BIG IDEAS <i>✳</i> NEW CONNECTIONS <i>✳</i> SPORTS <i>✳</i> ART & DESIGN</div></div>
+
+      <DemoBooking />
 
       <section className="events-section section-wrap" id="events">
         <div className="section-heading"><div><div className="eyebrow"><span /> CURATED FOR YOUR CURIOSITY</div><h2>Find your <span className="gradient-text">next thing.</span></h2><p>Big nights, bright ideas, and everything in between.</p></div><a className="button button-outline" href="#events">View all events <ArrowUpRight size={16} /></a></div>
