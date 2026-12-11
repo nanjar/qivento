@@ -1,3 +1,4 @@
+import "./venue-builder.css";
 import VenueBuilder from "@/components/VenueBuilder";
 
 export const metadata = {
