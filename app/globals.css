@@ -76,3 +76,20 @@
 .modal-total{display:flex;justify-content:space-between;border-block:1px solid #ffffff1a;padding:17px 0;margin-top:20px;font-size:10px}.modal-total b{font:600 16px var(--display)}.stadium-modal>small{display:block;text-align:center;color:#7f8098;font-size:8px;margin-top:12px}
 @media(max-width:900px){.stadium-app{grid-template-columns:1fr}.stadium-view{min-height:500px}.stadium-panel{border-left:0;border-top:1px solid #ffffff19}.stadium-panel{min-height:510px}.stadium-order{margin-top:25px}}
 @media(max-width:600px){.stadium-demo{padding:70px 0}.stadium-heading{display:block}.stadium-heading-note{margin-top:20px}.stadium-app{width:calc(100% - 28px)}.stadium-view{min-height:370px}.stadium-view-top{padding:14px;font-size:7px}.stadium-panel{padding:18px 15px}.stadium-seats-title{margin-top:20px}}
+
+
+/* 3D arena explorer controls and stand selector */
+.stadium-view-presets{position:absolute;z-index:3;left:50%;bottom:42px;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border:1px solid #ffffff20;border-radius:6px;background:#090c18d9;backdrop-filter:blur(12px)}
+.stadium-view-presets button{border:0;background:transparent;color:#a7a8be;padding:8px 12px;border-radius:4px;font:8px var(--mono);letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.stadium-view-presets button:hover,.stadium-view-presets button.active{background:#292644;color:#70e2eb}
+.stadium-sections{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 13px}
+.stadium-sections button{min-width:0;display:flex;align-items:center;gap:7px;padding:8px 7px;border:1px solid #ffffff13;border-radius:4px;background:#15182a;color:#d9d8e9;text-align:left;cursor:pointer}
+.stadium-sections button:hover,.stadium-sections button.active{border-color:#8d7be0;background:#211e39}
+.stadium-sections button>i{width:5px;height:24px;flex:none;border-radius:3px}
+.stadium-sections button>span{min-width:0;flex:1;font:600 10px var(--display)}
+.stadium-sections button>span small{display:block;margin-top:3px;color:#85869d;font:7px var(--mono);white-space:nowrap}
+.stadium-sections button>b{font:8px var(--display);white-space:nowrap;color:#c8c5df}
+.stadium-panel{max-height:760px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#393451 transparent}
+.stadium-order{margin-top:20px}
+@media(max-width:900px){.stadium-panel{max-height:none}.stadium-sections{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.stadium-view-presets{bottom:38px;gap:2px}.stadium-view-presets button{padding:8px 9px;font-size:7px}.stadium-view-hint{bottom:15px;font-size:7px}.stadium-sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
