@@ -8,7 +8,6 @@ import {
   Copy, DoorOpen, Eye, Grid2X2, Layers3, Lightbulb, MapPin, Minus, Plus,
   Save, Settings2, Shapes, Sofa, Sparkles, Ticket, Trash2, Upload, Users,
 } from "lucide-react";
-import "./venue-builder.css";
 
 type VenueKind = "stadium" | "concert" | "theater" | "ballroom" | "convention";
 type Zone = { id: string; name: string; kind: "seated" | "standing" | "vip"; rows: number; seats: number; color: string };
