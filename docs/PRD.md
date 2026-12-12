@@ -162,3 +162,14 @@ Payment onboarding/refunds/settlement; venue geometry and licensed assets; bots 
 
 ## 11. Current implementation boundary
 The initial repository is a Next.js homepage prototype. Demo interactions and branding do not mean production authentication, payment, reservation, backend, real 3D seating, QR issuance, or gate scanning are implemented. Requirements count as delivered only after implementation, automated testing, review, and release notes.
+
+## 12. Simple venue builder MVP
+
+The organizer venue setup must follow a simple-by-default workflow:
+1. Choose one of the supported templates: Stadium, Concert, Theater, Ballroom or Convention.
+2. Select a zone in the visual preview and edit only its name, color and capacity. Template geometry is generated automatically.
+3. Configure ticket name, price and quota for each zone, then save a draft.
+
+The primary flow must not expose coordinate, geometry, vertex, lighting, material, camera or manual seat-placement controls. The first slice is browser-local and must clearly disclose that drafts are not persisted. The visual zone preview is illustrative; integration with the final template-driven 3D renderer and backend persistence is a subsequent milestone.
+
+Acceptance criteria for the organizer builder are maintained in `docs/VENUE_BUILDER.md`.
