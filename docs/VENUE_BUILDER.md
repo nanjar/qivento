@@ -1,124 +1,98 @@
-# Qivento Venue Builder v1.0 — Product & Technical Specification
+# Qivento Simple Venue Builder — MVP Specification
 
-- Status: Interactive frontend prototype
-- Branch: `feature/venue-builder-v1`
-- Scope: Parametric venue composition and live 3D preview
-- Important: This release does not persist venue data to an API or create commercial ticket inventory.
+- Status: Frontend prototype on `feature/simple-venue-builder`
+- Product principle: **Qivento is a ticketing platform with an automatically generated venue experience, not 3D modeling software.**
+- Scope of this slice: simple organizer flow, editable zones, ticket categories and a local configuration preview.
+- Persistence: browser state only; no backend save or real ticket inventory.
 
-## Product intent
+## Organizer workflow
 
-Venue Builder lets an organizer configure a venue from reusable structural parameters and components. The 3D scene is generated from the same configuration object used by the editor. It is not a collection of hand-authored scenes for each venue.
+The primary workflow has three steps:
 
-## Supported starter templates
+1. **Choose a template** — Stadium, Concert, Theater, Ballroom or Convention. Each template supplies sensible starter zones and defaults.
+2. **Configure zones** — select a zone in the visual preview and edit only its name, capacity and color. Add or remove zones without exposing geometry or coordinate controls.
+3. **Configure tickets** — set ticket name, price and quota for each zone, review the summary and save a local draft.
 
-| Template | Intended use | Initial geometry behavior |
+Venue name is editable in step 1. The UI is responsive and uses a single focused workspace.
+
+## Explicitly out of scope for the simple MVP
+
+- X/Y/Z coordinates, vertices, polygon editing or geometry controls.
+- Manual 3D object placement, lighting, materials, camera setup or roof dimensions.
+- CAD-grade modeling and individual seat placement.
+- Real-time seat inventory, reservation, payment, QR admission and attendee check-in.
+- Durable persistence, authentication and organization permissions in this frontend-only slice.
+
+Advanced controls may be introduced later behind an optional advanced settings area only when a validated use case requires them.
+
+## Template defaults
+
+| Template | Typical use | Starter layout intent |
 |---|---|---|
-| Stadium | Sports and large arena | Field/floor, tier rings, optional roof, zones |
-| Concert hall | Live music | Floor, stage, lighting focal point, zones |
-| Theater | Performing arts | Stage and stepped seating tiers |
-| Ballroom | Gala and private events | Open floor and optional stage |
-| Convention | Expo and conference | Large floor, modular zones, optional stage |
+| Stadium | Sports and large arena | Field with stand zones |
+| Concert | Live music | Stage/floor with standing and seated zones |
+| Theater | Performing arts | Stage with seated zones |
+| Ballroom | Gala and private events | Main floor and VIP/table zones |
+| Convention | Expo and conference | Exhibition floor and lounge zones |
 
-Templates are starting presets, not separate rendering engines.
+Templates are presets. Organizers should not need to understand how the scene is generated.
 
-## Editor experience
+## Frontend configuration contract
 
-- Venue properties: name, type, dimensions, levels, roof and stage toggles.
-- Zone manager: create, select, rename, classify, recolor, and remove zones.
-- Zone kinds: reserved seating, standing/general admission, and VIP seating.
-- Component palette: add stage, roof, entrance/zone placeholders, seating sections, and lighting/level placeholders.
-- Live 3D preview: orbit, zoom, and click a zone to select it in the inspector.
-- Responsive organizer workspace with scene viewport, properties inspector, and status/metrics.
-
-## Configuration contract
-
-The frontend prototype uses a serializable configuration with these conceptual fields:
+The current UI composes a serializable object with these fields:
 
 ```ts
-type VenueConfig = {
+type VenueDraft = {
   name: string;
-  kind: "stadium" | "concert" | "theater" | "ballroom" | "convention";
-  width: number;
-  depth: number;
-  levels: number;
-  roof: boolean;
-  stage: boolean;
+  template: "stadium" | "concert" | "theater" | "ballroom" | "convention";
   zones: Array<{
     id: string;
     name: string;
-    kind: "seated" | "standing" | "vip";
-    rows: number;
-    seats: number;
     color: string;
+    capacity: number;
+    ticket: {
+      name: string;
+      price: number;
+      quota: number;
+    };
   }>;
 };
 ```
 
-The renderer consumes this configuration; it must not independently define prices, ticket availability, reservations, or admission state.
+The configuration preview is for inspection and integration planning. Ticket price and quota are commercial data and must be enforced by the backend, never inferred from rendered geometry.
 
-## Target persistence model
+## Preview boundary
 
-Production implementation should persist immutable published layout versions and editable drafts.
+The new builder currently provides an illustrative, interactive floor-layout preview that highlights selected zones. It is **not yet the final 3D renderer**. The existing public booking demo remains a separate static stadium 3D experience.
 
-### Proposed tables
+Next, connect the same `VenueDraft` contract to template-driven 3D scene generation so that selecting a zone in the true 3D scene selects the same zone in the inspector. Geometry, lighting and camera defaults remain internal template behavior.
 
-- `venues`: tenant ownership, venue identity, address, status.
-- `venue_layouts`: venue ID, version number, draft/published state, configuration JSONB, checksum, creator, timestamps.
-- `venue_sections`: stable section IDs, code/name, section type, display order, layout version.
-- `venue_objects`: parametric object type, transform, dimensions, material/asset reference, JSONB properties.
-- `venue_rows`: section ID, row code, display order.
-- `venue_seats`: stable seat ID, row ID, seat code, accessibility metadata, status.
-- `venue_assets`: object-storage key, MIME type, file size, checksum, asset metadata.
-- `event_venue_layouts`: event/session to published venue layout version mapping.
-- `event_seat_inventory`: event/session-specific seat inventory and commercial state.
+## Backend and persistence target
 
-Use UUID identifiers. Tenant authorization is enforced by the API using authenticated organization membership. A client-provided organization ID is never sufficient authorization.
+When the backend milestone begins:
 
-## Layout versioning and ticket integrity
+- Save drafts through authenticated NestJS APIs.
+- Store venue configuration and immutable published layout versions in PostgreSQL.
+- Validate unique zone IDs, non-negative prices/quotas and capacity constraints server-side.
+- Keep event-specific ticket inventory and availability server-authoritative.
+- Publish immutable layout versions; events reference an exact published version.
+- Enforce organization membership and RBAC on every API operation.
 
-- Draft edits do not mutate a published layout version.
-- Publishing creates a new immutable layout version and checksum.
-- An event/session references an exact published layout version.
-- Once a seat has been sold or reserved, its stable seat ID and mapping must not be silently reassigned.
-- Structural edits that would invalidate sold/reserved inventory require an explicit migration workflow or must be blocked.
-- Ticket pricing and availability remain server-authoritative and are not stored in 3D geometry.
-
-## API target
+Potential endpoints:
 
 - `POST /api/v1/venues` — create venue.
-- `GET /api/v1/venues/:id` — read venue metadata.
-- `POST /api/v1/venues/:id/layouts` — create draft layout version.
-- `PATCH /api/v1/venues/:id/layouts/:layoutId` — update a draft.
-- `POST /api/v1/venues/:id/layouts/:layoutId/validate` — validate geometry, IDs, and capacity.
-- `POST /api/v1/venues/:id/layouts/:layoutId/publish` — publish immutable version.
-- `GET /api/v1/venues/:id/layouts/:layoutId/scene` — retrieve renderer configuration.
-- `POST /api/v1/events/:eventId/venue-layout` — assign a published layout version to an event/session.
+- `GET /api/v1/venues/:id` — read venue.
+- `PUT /api/v1/venues/:id/draft` — save editable draft.
+- `POST /api/v1/venues/:id/publish` — publish a validated immutable version.
+- `GET /api/v1/venues/:id/layouts/:version/scene` — retrieve renderer configuration.
 
-## Validation rules
+## Acceptance criteria
 
-1. Venue dimensions and all object dimensions must be positive and bounded.
-2. Every zone has a unique stable ID within a layout version.
-3. Section codes are unique within the venue layout.
-4. Seat codes are unique within a section and row.
-5. Computed capacity must reconcile to rows/seats or declared standing capacity.
-6. No commercial inventory may be created from an unvalidated draft.
-7. Published layouts are immutable; new edits create a new version.
-8. 3D viewer must have an accessible 2D/list alternative.
-
-## Current prototype boundary
-
-The first frontend slice is intentionally local-state only:
-- Venue properties, templates, and zones are interactive in the browser.
-- The 3D preview reacts to the configuration and supports orbit/zoom.
-- Save draft currently updates the prototype's local UI state only; it is not durable storage.
-- Template component controls are early parametric placeholders, not CAD-grade freeform modeling.
-- No authentication, API persistence, asset upload, seat-level inventory, payment, or publishing workflow is implemented yet.
-
-## Next implementation milestones
-
-1. Replace local-only save state with NestJS draft APIs and PostgreSQL migrations.
-2. Add normalized zone/row/seat generation and layout validation.
-3. Implement immutable layout versions and event/session assignment.
-4. Add robust 3D geometry for all templates and component transforms.
-5. Add asset upload (GLB/GLTF) with file validation and tenant-safe object storage.
-6. Add attendee viewer consuming the exact published layout version and server availability.
+- A first-time organizer can complete the three-step setup without 3D knowledge.
+- Template selection immediately supplies usable default zones.
+- Selecting a zone updates the inspector; editing name, capacity or color updates the preview.
+- Ticket name, price and quota are editable per zone.
+- The organizer can add/remove zones, with at least one zone always retained.
+- A configuration summary can be inspected as JSON for integration.
+- The UI clearly identifies that local draft save is not durable backend persistence.
+- No coordinate, geometry, lighting or camera controls appear in the primary flow.
